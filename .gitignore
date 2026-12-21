@@ -1,0 +1,17 @@
+
+# Veri setleri
+data/PlantVillage/
+
+# Eğitilmiş modeller
+models/
+model_kayitlari/
+*.keras
+*.h5
+*.npz
+
+# Jupyter geçici dosyaları
+.ipynb_checkpoints/
+
+# Python geçici dosyaları
+__pycache__/
+*.pyc
