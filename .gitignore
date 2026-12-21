@@ -15,3 +15,9 @@ model_kayitlari/
 # Python geçici dosyaları
 __pycache__/
 *.pyc
+
+git status
+# Tensorflow model kayıtları 
+mobilenetv2_checkpoint.*
+#yerel test fotoğrafı 
+test_yaprak.jpg
