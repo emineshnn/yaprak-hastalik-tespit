@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeafCare AI | Yaprak Hastalığı Tespiti</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">🌿 LeafCare <span>AI</span></a>
+    <nav>
+        <a href="#anasayfa">Ana Sayfa</a>
+        <a href="#analiz">Hastalık Analizi</a>
+        <a href="#hakkinda">Proje Hakkında</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero" id="anasayfa">
+        <div class="hero-content">
+            <p class="eyebrow">YAPAY ZEKÂ DESTEKLİ BİTKİ ANALİZİ</p>
+            <h1>Yaprağını Tanı,<br><span>Sağlığını Koru.</span></h1>
+            <p class="description">
+                Bitki yaprağının fotoğrafını yükle. Yapay zekâ destekli
+                sistemimiz yaprağı analiz ederek olası hastalığı belirlesin.
+            </p>
+            <a href="#analiz" class="primary-button">Hemen Analiz Et →</a>
+            <div class="hero-stats">
+                <div><strong>38</strong><small>Bitki sınıfı</small></div>
+                <div><strong>AI</strong><small>Derin öğrenme</small></div>
+                <div><strong>91.29%</strong><small>Doğrulama başarısı</small></div>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <div class="image-decoration">✦</div>
+            <div class="leaf-illustration">🌱</div>
+            <p>Doğanın sağlığını<br>teknolojiyle koru.</p>
+        </div>
+    </section>
+
+    <section class="analysis-section" id="analiz">
+        <div class="section-heading">
+            <p class="eyebrow">YAPRAK ANALİZİ</p>
+            <h2>Bitkini bizimle kontrol et</h2>
+            <p>Analiz etmek istediğin yaprak fotoğrafını seç.</p>
+        </div>
+
+        <form action="/tahmin" method="POST" enctype="multipart/form-data" class="upload-card">
+            <div class="upload-icon">📷</div>
+            <h3>Yaprak fotoğrafını yükle</h3>
+            <p>JPG veya PNG formatında bir görsel seçebilirsin.</p>
+            <label for="image" class="file-button">Fotoğraf Seç</label>
+            <input type="file" name="image" id="image" accept=".jpg,.jpeg,.png" required>
+            <p id="file-name">Henüz fotoğraf seçilmedi.</p>
+            <button type="submit" class="primary-button">Analizi Başlat →</button>
+        </form>
+    </section>
+
+    <section class="about-section" id="hakkinda">
+        <p class="eyebrow">PROJEMİZ HAKKINDA</p>
+        <h2>Bilim ve doğa bir arada</h2>
+        <p>
+            Bu proje, PlantVillage veri seti kullanılarak eğitilen
+            derin öğrenme modeliyle bitki yapraklarındaki hastalıkları
+            sınıflandırmayı amaçlamaktadır.
+        </p>
+    </section>
+</main>
+
+<footer>
+    <p>🌿 LeafCare AI | Yaprak Hastalığı Tespit Sistemi</p>
+</footer>
+
+<script>
+    const imageInput = document.getElementById("image");
+    const fileName = document.getElementById("file-name");
+
+    imageInput.addEventListener("change", function () {
+        fileName.textContent = this.files.length
+            ? this.files[0].name
+            : "Henüz fotoğraf seçilmedi.";
+    });
+</script>
+
+</body>
+</html>
