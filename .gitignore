@@ -21,3 +21,15 @@ git status
 mobilenetv2_checkpoint.*
 #yerel test fotoğrafı 
 test_yaprak.jpg
+# PlantVillage veri seti
+data/
+**/PlantVillage/
+
+# Jupyter geçici dosyaları
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+data/PlantVillage/static/uploads/
