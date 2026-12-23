@@ -14,65 +14,123 @@
     <nav>
         <a href="#anasayfa">Ana Sayfa</a>
         <a href="#analiz">Hastalık Analizi</a>
-        <a href="#hakkinda">Proje Hakkında</a>
+        <a href="#hakkinda">Hakkında</a>
     </nav>
 </header>
 
 <main>
     <section class="hero" id="anasayfa">
         <div class="hero-content">
-            <p class="eyebrow">YAPAY ZEKÂ DESTEKLİ BİTKİ ANALİZİ</p>
-            <h1>Yaprağını Tanı,<br><span>Sağlığını Koru.</span></h1>
+            <span class="eyebrow">YAPAY ZEKÂ DESTEKLİ BİTKİ ANALİZİ</span>
+
+            <h1>Sağlıklı yapraklar,<br>
+                <span>güçlü bir gelecek.</span>
+            </h1>
+
             <p class="description">
-                Bitki yaprağının fotoğrafını yükle. Yapay zekâ destekli
-                sistemimiz yaprağı analiz ederek olası hastalığı belirlesin.
+                Bitki yaprağının fotoğrafını yükle, yapay zekâ destekli
+                sistemimiz olası hastalığı belirlemene yardımcı olsun.
+                Bitkilerinin sağlığını teknolojiyle koru.
             </p>
-            <a href="#analiz" class="primary-button">Hemen Analiz Et →</a>
+
+            <a href="#analiz" class="primary-button">
+                Yaprağını Analiz Et →
+            </a>
+
             <div class="hero-stats">
-                <div><strong>38</strong><small>Bitki sınıfı</small></div>
-                <div><strong>AI</strong><small>Derin öğrenme</small></div>
-                <div><strong>91.29%</strong><small>Doğrulama başarısı</small></div>
+                <div>
+                    <strong>38</strong>
+                    <small>Bitki sınıfı</small>
+                </div>
+                <div>
+                    <strong>AI</strong>
+                    <small>Derin öğrenme</small>
+                </div>
+                <div>
+                    <strong>224×224</strong>
+                    <small>Görsel analizi</small>
+                </div>
             </div>
         </div>
 
         <div class="hero-image">
-            <div class="image-decoration">✦</div>
-            <div class="leaf-illustration">🌱</div>
-            <p>Doğanın sağlığını<br>teknolojiyle koru.</p>
+            <img class="leaf-photo"
+     src="{{ url_for('static', filename='images/yaprak.webp') }}"
+     alt="Yeşil bitki yaprağı">
+            <div class="image-label">
+                <span>🌱</span>
+                <div>
+                    <strong>Doğayı koru</strong>
+                    <small>Akıllı bitki analizi</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-card">
+            <span>📷</span>
+            <h3>Fotoğraf Yükle</h3>
+            <p>Yaprak fotoğrafını kolayca sisteme yükle.</p>
+        </div>
+
+        <div class="feature-card">
+            <span>🧠</span>
+            <h3>Yapay Zekâ</h3>
+            <p>Derin öğrenme modeliyle yaprak görüntüsünü analiz et.</p>
+        </div>
+
+        <div class="feature-card">
+            <span>🌿</span>
+            <h3>Hastalık Tahmini</h3>
+            <p>Olası hastalık sınıfını ve tahmin sonucunu görüntüle.</p>
         </div>
     </section>
 
     <section class="analysis-section" id="analiz">
         <div class="section-heading">
-            <p class="eyebrow">YAPRAK ANALİZİ</p>
-            <h2>Bitkini bizimle kontrol et</h2>
+            <span class="eyebrow">YAPRAK ANALİZİ</span>
+            <h2>Bitkinin sağlığını keşfet</h2>
             <p>Analiz etmek istediğin yaprak fotoğrafını seç.</p>
         </div>
 
-        <form action="/tahmin" method="POST" enctype="multipart/form-data" class="upload-card">
-            <div class="upload-icon">📷</div>
+        <form action="/tahmin" method="POST"
+              enctype="multipart/form-data" class="upload-card">
+
+            <div class="upload-icon">🌱</div>
             <h3>Yaprak fotoğrafını yükle</h3>
             <p>JPG veya PNG formatında bir görsel seçebilirsin.</p>
-            <label for="image" class="file-button">Fotoğraf Seç</label>
-            <input type="file" name="image" id="image" accept=".jpg,.jpeg,.png" required>
+
+            <label for="image" class="file-button">
+                📁 Fotoğraf Seç
+            </label>
+
+            <input type="file" name="image" id="image"
+                   accept=".jpg,.jpeg,.png" required>
+
             <p id="file-name">Henüz fotoğraf seçilmedi.</p>
-            <button type="submit" class="primary-button">Analizi Başlat →</button>
+
+            <button type="submit" class="primary-button">
+                Analizi Başlat →
+            </button>
         </form>
     </section>
 
     <section class="about-section" id="hakkinda">
-        <p class="eyebrow">PROJEMİZ HAKKINDA</p>
+        <span class="eyebrow">PROJEMİZ HAKKINDA</span>
         <h2>Bilim ve doğa bir arada</h2>
         <p>
-            Bu proje, PlantVillage veri seti kullanılarak eğitilen
-            derin öğrenme modeliyle bitki yapraklarındaki hastalıkları
-            sınıflandırmayı amaçlamaktadır.
+            LeafCare AI, PlantVillage veri seti kullanılarak geliştirilen
+            derin öğrenme tabanlı bir bitki hastalığı sınıflandırma
+            projesidir. Sistem, yaprak fotoğraflarını inceleyerek
+            38 farklı bitki ve hastalık sınıfından birini tahmin etmeyi amaçlar.
         </p>
     </section>
 </main>
 
 <footer>
     <p>🌿 LeafCare AI | Yaprak Hastalığı Tespit Sistemi</p>
+    <small>Doğayı teknolojiyle koruyoruz.</small>
 </footer>
 
 <script>
@@ -81,7 +139,7 @@
 
     imageInput.addEventListener("change", function () {
         fileName.textContent = this.files.length
-            ? this.files[0].name
+            ? "Seçilen dosya: " + this.files[0].name
             : "Henüz fotoğraf seçilmedi.";
     });
 </script>
