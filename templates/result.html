@@ -18,24 +18,45 @@
 </header>
 
 <main class="analysis-section">
-    <p class="eyebrow">ANALİZ TAMAMLANDI</p>
-    <h2>Yaprak fotoğrafın yüklendi!</h2>
-    <p>Yapay zekâ modelimizin tahminini bir sonraki aşamada burada göstereceğiz.</p>
+
+    <p class="eyebrow">YAPAY ZEKÂ ANALİZİ TAMAMLANDI</p>
+
+    <h2>Yaprak analiz sonucu</h2>
+
+    <p>Yapay zekâ modelimiz yüklediğin fotoğrafı inceledi.</p>
 
     <div class="upload-card">
+
         <img
             src="{{ url_for('static', filename='uploads/' + image) }}"
-            alt="Yüklenen yaprak fotoğrafı"
+            alt="Analiz edilen yaprak fotoğrafı"
             style="max-width: 100%; max-height: 350px; border-radius: 15px; margin-bottom: 25px;"
         >
-        <h3>Fotoğraf başarıyla yüklendi.</h3>
-        <p>Yapay zekâ analizi henüz bağlanmadı.</p>
-        <a href="/" class="primary-button">Yeni Analiz Yap →</a>
+
+        <h3>🌿 Tahmin Edilen Hastalık</h3>
+
+        <h2>{{ hastalik }}</h2>
+
+        <h3>🧠 Model Güven Oranı</h3>
+
+        <h2>%{{ guven }}</h2>
+
+        <p>
+            Bu sonuç yapay zekâ modelinin tahminidir.
+            Kesin teşhis olarak değerlendirilmemelidir.
+        </p>
+
+        <a href="/" class="primary-button">
+            Yeni Analiz Yap →
+        </a>
+
     </div>
+
 </main>
 
 <footer>
     <p>🌿 LeafCare AI | Yaprak Hastalığı Tespit Sistemi</p>
+    <small>Doğayı teknolojiyle koruyoruz.</small>
 </footer>
 
 </body>
